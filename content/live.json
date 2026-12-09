@@ -476,12 +476,12 @@
       "id": "p1",
       "it": {
         "t": "Serate con i produttori",
-        "lead": "",
+        "lead": "Una serata con chi fa il vino: il produttore racconta la sua cantina e i suoi vini, io guido la degustazione. In casa a Milano, in enoteca o al ristorante.",
         "more": ""
       },
       "en": {
         "t": "Evenings with producers",
-        "lead": "",
+        "lead": "An evening with the people who make the wine: the producer tells the story of the winery and its wines, I lead the tasting. At home in Milan, in a wine shop or a restaurant.",
         "more": ""
       },
       "specs": []
@@ -490,12 +490,12 @@
       "id": "p2",
       "it": {
         "t": "Eventi privati",
-        "lead": "",
+        "lead": "Una degustazione su misura per una festa, un compleanno o una cena tra amici: scegliamo insieme il tema e i vini, io porto le bottiglie e le storie.",
         "more": ""
       },
       "en": {
         "t": "Private events",
-        "lead": "",
+        "lead": "A tailored tasting for a party, a birthday or a dinner with friends: we choose the theme and the wines together, I bring the bottles and the stories.",
         "more": ""
       },
       "specs": []
@@ -504,12 +504,12 @@
       "id": "p3",
       "it": {
         "t": "Team building aziendali",
-        "lead": "",
+        "lead": "Una degustazione per il tuo team, in ufficio o in un luogo a scelta: un modo diverso di passare del tempo insieme e imparare qualcosa sul vino, senza tecnicismi.",
         "more": ""
       },
       "en": {
         "t": "Corporate team building",
-        "lead": "",
+        "lead": "A tasting for your team, at the office or a place of your choice: a different way to spend time together and learn something about wine, jargon-free.",
         "more": ""
       },
       "specs": []
@@ -518,12 +518,12 @@
       "id": "p4",
       "it": {
         "t": "Carte dei vini e consulenze",
-        "lead": "",
+        "lead": "Per ristoranti, bar ed enoteche: costruisco o rinnovo la carta dei vini, con etichette scelte in base alla cucina, al pubblico e al budget.",
         "more": ""
       },
       "en": {
         "t": "Wine lists and consulting",
-        "lead": "",
+        "lead": "For restaurants, bars and wine shops: I build or refresh the wine list, with labels chosen to suit the food, the guests and the budget.",
         "more": ""
       },
       "specs": []
