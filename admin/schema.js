@@ -82,7 +82,7 @@ export const GROUPS = [
     items: [
       { contacts: 'lines', label: 'Recapiti', hint: 'Per ogni voce: il testo che si vede e dove porta. Come link va bene un’email, un numero di telefono o un indirizzo web.' },
       { contacts: 'buttons', label: 'Pulsanti' },
-      { key: 'footer.credits', label: 'Crediti in fondo alla pagina', hint: 'Per esempio: Alcune foto sono di [Marcella](https://www.instagram.com/…). Si vede in fondo alla home e alla pagina Chi sono; se lo lasci vuoto non compare.' },
+      { key: 'footer.credits', label: 'Crediti in fondo alla pagina', hint: 'Per esempio: Alcune foto sono di [Marcella](https://www.instagram.com/…). Si vede in fondo alla home e alle pagine Chi sono e Collaborazioni; se lo lasci vuoto non compare.' },
     ],
   },
   {

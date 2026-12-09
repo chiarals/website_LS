@@ -610,6 +610,9 @@ html[lang="it"] [data-only="en"], html[lang="en"] [data-only="it"] { display: no
 .credits { font-size: 0.8rem; opacity: 0.6; margin: 0.75rem auto 0; max-width: 40rem; }
 .footer .credits { opacity: 1; }
 .credits:empty { display: none; }
+/* in the reserved area's preview: empty credits show where they would go, click to write them */
+.editing .credits:empty { display: block; cursor: pointer; }
+.editing .credits:empty::before { content: "+ Crediti delle foto (vuoto: clicca per scriverli)"; border: 1px dashed currentColor; padding: 0.3rem 0.6rem; }
 .credits a { color: inherit; }
 .footer-logo {
   display: block;
