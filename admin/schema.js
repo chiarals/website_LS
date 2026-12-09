@@ -41,9 +41,11 @@ export const GROUPS = [
   {
     id: 'collaborazioni', title: 'Collaborazioni', page: 'index.html#collaborazioni',
     items: [
-      { key: 'collab.intro', label: 'Testo', long: true },
-      { collab: true, label: 'Tipi di collaborazione' },
-      { gallery: 'collaborazioni', label: 'Foto' },
+      { key: 'collab.intro', label: 'Testo in home', long: true },
+      { key: 'collab.page', label: 'Introduzione della pagina Collaborazioni', long: true, page: 'collaborazioni.html' },
+      { collab: true, label: 'Collaborazioni', page: 'collaborazioni.html', hint: 'In home si vedono i titoli; nella pagina Collaborazioni anche descrizione e voci.' },
+      { key: 'collab.all', label: 'Pulsante “Vedi tutte le collaborazioni” in home' },
+      { gallery: 'collaborazioni', label: 'Foto in home' },
     ],
   },
   {
@@ -94,7 +96,7 @@ export const GROUPS = [
       { key: 'label.faq', label: 'Sezione Domande frequenti' },
       { key: 'label.contatti', label: 'Sezione Contatti' },
       { key: 'label.about', label: 'Pagina Chi sono' },
-      { key: 'contact.write', label: 'Pulsante “Scrivici” nella pagina Corsi', page: 'corsi.html' },
+      { key: 'contact.write', label: 'Pulsante “Scrivici” nelle pagine Corsi e Collaborazioni', page: 'corsi.html' },
       { key: 'nav.home', label: 'Link “Home” in alto', page: 'corsi.html' },
       { key: 'nav.back', label: 'Pulsante “Torna alla home”', page: 'corsi.html' },
       { key: 'footer.place', label: 'Città in fondo alla pagina' },
@@ -118,5 +120,6 @@ export const COURSE_FIELDS = {
 export const PREVIEW_PAGES = [
   { page: 'index.html', label: 'Home' },
   { page: 'corsi.html', label: 'Corsi' },
+  { page: 'collaborazioni.html', label: 'Collaborazioni' },
   { page: 'chi-sono.html', label: 'Chi sono' },
 ];

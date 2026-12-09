@@ -12,6 +12,7 @@
 
 - [Home](https://lasputacchiera.com/): presentazione, corsi in breve, degustazioni, collaborazioni, newsletter, FAQ, contatti
 - [Corsi](https://lasputacchiera.com/corsi.html): dettagli dei corsi (durata, sessioni, a chi sono rivolti)
+- [Collaborazioni](https://lasputacchiera.com/collaborazioni.html): serate con i produttori, eventi privati, team building, consulenze
 - [Chi sono](https://lasputacchiera.com/chi-sono.html): biografia di Chiara Asselta, fondatrice
 
 ## Corsi / Courses

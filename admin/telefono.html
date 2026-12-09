@@ -32,7 +32,7 @@
     // ?pagina=corsi.html#percorso-2 -> that page of the draft, inside the phone frame
     const q = new URLSearchParams(location.search);
     const [page, hash] = (q.get('pagina') || 'index.html').split('#');
-    const safe = /^(index|corsi|chi-sono|privacy)\.html$/.test(page) ? page : 'index.html';
+    const safe = /^(index|corsi|collaborazioni|chi-sono|privacy)\.html$/.test(page) ? page : 'index.html';
     const frame = document.getElementById('phone');
     frame.src = `../${safe}?anteprima&incornice${hash ? `#${hash}` : ''}`;
     // "Vedi come su computer" follows the page being looked at inside the phone

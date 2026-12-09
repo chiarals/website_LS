@@ -99,8 +99,8 @@
   <link rel="icon" type="image/png" href="assets/logo-liquido.png">
   <link rel="preload" href="assets/fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <!--render:version--><meta name="content-version" content="m2b8io">
-  <link rel="preload" href="content/live.json?v=m2b8io" as="fetch" crossorigin><!--/render:version-->
+  <!--render:version--><meta name="content-version" content="14q0hi5">
+  <link rel="preload" href="content/live.json?v=14q0hi5" as="fetch" crossorigin><!--/render:version-->
   <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(l==='en'||location.search.indexOf('anteprima')>-1)document.documentElement.classList.add('content-pending')}catch(e){}</script>
 </head>
 <body>
@@ -172,12 +172,15 @@
     <section id="collaborazioni" class="section" data-label="label.collaborazioni">
       <h2 class="visually-hidden" data-i18n="label.collaborazioni">Collaborazioni</h2>
       <p class="body-text reveal" data-i18n="collab.intro">Lavoriamo con chi ha qualcosa da raccontare sul vino: cantine, enoteche, ristoranti e aziende. Ogni collaborazione nasce da un’idea condivisa e da un pubblico curioso.</p>
-      <ul class="tags reveal">
-        <!--render:collab--><li data-i18n="collab.0">Serate con i produttori</li>
-        <li data-i18n="collab.1">Eventi privati</li>
-        <li data-i18n="collab.2">Team building aziendali</li>
-        <li data-i18n="collab.3">Carte dei vini e consulenze</li><!--/render:collab-->
-      </ul>
+      <ol class="course-list reveal">
+        <!--render:collab-list--><li><a href="collaborazioni.html#collaborazione-1"><span class="course-num">01</span><span data-i18n="partner.p1.t">Serate con i produttori</span></a></li>
+        <li><a href="collaborazioni.html#collaborazione-2"><span class="course-num">02</span><span data-i18n="partner.p2.t">Eventi privati</span></a></li>
+        <li><a href="collaborazioni.html#collaborazione-3"><span class="course-num">03</span><span data-i18n="partner.p3.t">Team building aziendali</span></a></li>
+        <li><a href="collaborazioni.html#collaborazione-4"><span class="course-num">04</span><span data-i18n="partner.p4.t">Carte dei vini e consulenze</span></a></li><!--/render:collab-list-->
+      </ol>
+      <div class="pills reveal">
+        <a class="pill" href="collaborazioni.html" data-i18n="collab.all">VEDI TUTTE LE COLLABORAZIONI</a>
+      </div>
       <div class="gallery reveal">
         <!--render:gallery:collaborazioni--><img src="assets/foto/terrazza-dal-basso.jpg" data-i18n-alt="img.collaborazioni.0" alt="La terrazza vista dal basso" style="--r:0.75" loading="lazy">
         <img src="assets/foto/terrazza-dal-basso-2.jpg" data-i18n-alt="img.collaborazioni.1" alt="Ospiti in terrazza" style="--r:0.75" loading="lazy">

@@ -4,7 +4,7 @@
 
 export const REPO = { owner: 'chiarals', repo: 'website_LS', branch: 'main' };
 export const BASE = 'https://lasputacchiera.com';
-export const PAGES = ['index.html', 'corsi.html', 'chi-sono.html', 'privacy.html'];
+export const PAGES = ['index.html', 'corsi.html', 'collaborazioni.html', 'chi-sono.html', 'privacy.html'];
 export const LANGS = ['it', 'en'];
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,7 +24,7 @@ const linkAttrs = (u) => `href="${esc(href(u))}"${/^https?:/.test(href(u)) ? ' t
 // Brings content saved before a change of shape up to date (older drafts and published
 // versions too). Safe to run more than once.
 //   course specs, courseMeta: free lists of label/value pairs (Durata, Prezzo, ...)
-//   collab: the kinds of partnership; contacts: lines and buttons, each with its link
+//   collab: the partnerships, cards like the courses; contacts: lines and buttons, each with its link
 export function upgrade(c) {
   const T = c.texts;
   const label = (k) => ({ it: T.it[k] ?? '', en: T.en[k] ?? '' });
@@ -42,6 +42,12 @@ export function upgrade(c) {
     c.courseMeta = ['quando', 'dove', 'partecipanti'].map((k) => pair(label(`corsi.k.${k}`), T.it[`corsi.${k}`], T.en[`corsi.${k}`]));
   }
   if (!c.collab) c.collab = [1, 2, 3, 4].filter((n) => T.it[`collab.t${n}`]).map((n) => label(`collab.t${n}`));
+  c.collab = c.collab.map((x, i) => (typeof x.it === 'string'
+    ? { id: `p${i + 1}`, it: { t: x.it, lead: '', more: '' }, en: { t: x.en ?? '', lead: '', more: '' }, specs: [] } : x));
+  for (const l of ['it', 'en']) {
+    T[l]['collab.page'] ??= T[l]['collab.intro'] ?? '';
+    T[l]['collab.all'] ??= l === 'it' ? 'VEDI TUTTE LE COLLABORAZIONI' : 'SEE ALL PARTNERSHIPS';
+  }
   if (!c.contacts) {
     c.contacts = {
       lines: [
@@ -68,6 +74,11 @@ export function allCourses(c) {
     .map((x, i) => ({ ...x, n: i + 1, anchor: `percorso-${i + 1}` }));
 }
 
+// Every partnership in page order, with its anchor on collaborazioni.html.
+export function allPartners(c) {
+  return c.collab.map((x, i) => ({ ...x, n: i + 1, anchor: `collaborazione-${i + 1}` }));
+}
+
 // One flat key -> text map for a language: site texts, courses, FAQ and photo descriptions.
 // Anything left empty in English falls back to the Italian text.
 export function flatTexts(c, lang) {
@@ -79,7 +90,10 @@ export function flatTexts(c, lang) {
     x.specs.forEach((p, i) => { put(`course.${x.id}.spec.${i}.k`, p.it.k, p.en?.k); put(`course.${x.id}.spec.${i}.v`, p.it.v, p.en?.v); });
   }
   c.courseMeta.forEach((p, i) => { put(`meta.${i}.k`, p.it.k, p.en?.k); put(`meta.${i}.v`, p.it.v, p.en?.v); });
-  c.collab.forEach((x, i) => put(`collab.${i}`, x.it, x.en));
+  for (const x of c.collab) {
+    for (const f of Object.keys(x.it)) put(`partner.${x.id}.${f}`, x.it[f], x.en?.[f]);
+    x.specs.forEach((p, i) => { put(`partner.${x.id}.spec.${i}.k`, p.it.k, p.en?.k); put(`partner.${x.id}.spec.${i}.v`, p.it.v, p.en?.v); });
+  }
   for (const [g, list] of Object.entries(c.contacts)) list.forEach((x, i) => put(`contact.${g}.${i}`, x.it, x.en));
   c.faq.forEach((x, i) => { put(`faq.${i}.q`, x.it.q, x.en?.q); put(`faq.${i}.a`, x.it.a, x.en?.a); });
   for (const [g, list] of Object.entries(c.galleries)) list.forEach((x, i) => put(`img.${g}.${i}`, x.alt?.it, x.alt?.en));
@@ -94,8 +108,9 @@ function blocks(c, t) {
   const alt = (k) => esc(t ? plain(t[k]) : '');
   const gallery = (g) => c.galleries[g].map((x, i) =>
     `<img src="${esc(x.src)}" data-i18n-alt="img.${g}.${i}" alt="${alt(`img.${g}.${i}`)}" style="--r:${Number(x.r) || 1}" loading="lazy">`).join('\n        ');
-  const card = (x) => {
-    const k = (f) => `course.${x.id}.${f}`;
+  // A course or partnership card (ns: 'course' or 'partner').
+  const card = (ns) => (x) => {
+    const k = (f) => `${ns}.${x.id}.${f}`;
     const more = x.it.more ? ` <span data-i18n="${k('more')}">${tx(k('more'))}</span>` : '';
     const lead = `<p class="lead"><span data-i18n="${k('lead')}">${tx(k('lead'))}</span>${more}</p>`;
     const spec = (p, i) => `\n              <div><dt data-i18n="${k(`spec.${i}.k`)}">${tx(k(`spec.${i}.k`))}</dt><dd data-i18n="${k(`spec.${i}.v`)}">${tx(k(`spec.${i}.v`))}</dd></div>`;
@@ -108,17 +123,20 @@ function blocks(c, t) {
         </article>`;
   };
   const courses = allCourses(c);
+  const partners = allPartners(c);
+  const list = (items, ns, page) => items.map((x) =>
+    `<li><a href="${page}#${x.anchor}"><span class="course-num">${pad(x.n)}</span><span data-i18n="${ns}.${x.id}.t">${tx(`${ns}.${x.id}.t`)}</span></a></li>`).join('\n        ');
   const post = c.newsletterPost;
   return {
-    'course-list': courses.map((x) =>
-      `<li><a href="corsi.html#${x.anchor}"><span class="course-num">${pad(x.n)}</span><span data-i18n="course.${x.id}.t">${tx(`course.${x.id}.t`)}</span></a></li>`).join('\n        '),
-    'courses-percorsi': courses.filter((x) => x.group === 'percorsi').map(card).join('\n        '),
-    'courses-altri': courses.filter((x) => x.group === 'altri').map(card).join('\n        '),
+    'course-list': list(courses, 'course', 'corsi.html'),
+    'courses-percorsi': courses.filter((x) => x.group === 'percorsi').map(card('course')).join('\n        '),
+    'courses-altri': courses.filter((x) => x.group === 'altri').map(card('course')).join('\n        '),
+    'collab-list': list(partners, 'partner', 'collaborazioni.html'),
+    'collab-cards': partners.map(card('partner')).join('\n        '),
     ...Object.fromEntries(Object.keys(c.galleries).map((g) => [`gallery:${g}`, gallery(g)])),
     'about-photo': `<img src="${esc(c.images.about.src)}" data-i18n-alt="img.about" alt="${alt('img.about')}" style="--r:${Number(c.images.about.r) || 0.846}">`,
     'course-meta': c.courseMeta.map((_, i) =>
       `<span><b data-i18n="meta.${i}.k">${tx(`meta.${i}.k`)}</b> <span data-i18n="meta.${i}.v">${tx(`meta.${i}.v`)}</span></span>`).join('\n        '),
-    collab: c.collab.map((_, i) => `<li data-i18n="collab.${i}">${tx(`collab.${i}`)}</li>`).join('\n        '),
     'contact-lines': c.contacts.lines.map((x, i) => `<a ${linkAttrs(x.url)} data-i18n="contact.lines.${i}">${tx(`contact.lines.${i}`)}</a>`).join('<br>\n        '),
     'contact-buttons': c.contacts.buttons.map((x, i) => `<a class="pill" ${linkAttrs(x.url)} data-i18n="contact.buttons.${i}">${tx(`contact.buttons.${i}`)}</a>`).join('\n        '),
     faq: c.faq.map((_, i) =>
@@ -247,6 +265,7 @@ export function buildLlms(c) {
 
 - [Home](${BASE}/): presentazione, corsi in breve, degustazioni, collaborazioni, newsletter, FAQ, contatti
 - [Corsi](${BASE}/corsi.html): dettagli dei corsi (durata, sessioni, a chi sono rivolti)
+- [Collaborazioni](${BASE}/collaborazioni.html): serate con i produttori, eventi privati, team building, consulenze
 - [Chi sono](${BASE}/chi-sono.html): biografia di Chiara Asselta, fondatrice
 
 ## Corsi / Courses
@@ -286,7 +305,11 @@ ${p('degustazioni.intro')}
 
 ### ${p('label.collaborazioni')}
 ${p('collab.intro')}
-${c.collab.map((_, i) => `- ${p(`collab.${i}`)}`).join('\n')}
+${c.collab.map((x) => {
+  const k = (f) => `partner.${x.id}.${f}`;
+  const specs = x.specs.map((_, i) => `${p(k(`spec.${i}.k`))}: ${p(k(`spec.${i}.v`))}.`).join(' ');
+  return `- ${[p(k('t')), [p(k('lead')), x.it.more && p(k('more')), specs].filter(Boolean).join(' ')].filter(Boolean).join(': ')}`;
+}).join('\n')}
 
 ### Newsletter
 ${p('nl.desc')}

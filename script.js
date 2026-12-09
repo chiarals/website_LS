@@ -192,7 +192,7 @@ if (liquid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // straight from GitHub until the draft is published.
 function keepPreviewLinks() {
   document.querySelectorAll('a[href]').forEach((a) => {
-    const m = a.getAttribute('href').match(/^((?:index|corsi|chi-sono|privacy)\.html)(#.*)?$/);
+    const m = a.getAttribute('href').match(/^((?:index|corsi|collaborazioni|chi-sono|privacy)\.html)(#.*)?$/);
     if (m) a.setAttribute('href', `${m[1]}?anteprima${FRAMED ? '&incornice' : ''}${m[2] || ''}`);
   });
   if (LOCAL) return;

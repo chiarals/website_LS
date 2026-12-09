@@ -653,19 +653,6 @@ function metaEditor(item) {
     pairsEditor(working.courseMeta, (i) => `meta.${i}`));
 }
 
-// One line of text per entry (Collaborazioni), Italian and English.
-function collabEditor(item) {
-  const list = working.collab;
-  return h('div', { class: 'field list' },
-    h('div', { class: 'field-label', text: item.label }),
-    list.map((x, i) => h('div', { class: 'pair', 'data-key': `collab.${i}` },
-      h('div', { class: 'pair-head' },
-        h('span', { class: 'item-num', text: String(i + 1).padStart(2, '0') }),
-        listActions(list, i, 'questa voce', rerender)),
-      langPair(null, (l) => x[l], (l, v) => { x[l] = v; }))),
-    h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '' }); rerender(); focusKey(`collab.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
-}
-
 // Contacts: what the visitor reads and where the link takes them.
 function contactsEditor(item) {
   const g = item.contacts;
@@ -685,41 +672,52 @@ function contactsEditor(item) {
     h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '', url: '' }); rerender(); focusKey(`contact.${g}.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
 }
 
-function coursesEditor(item) {
-  const list = working.courses[item.courses];
-  const offset = item.courses === 'altri' ? working.courses.percorsi.length : 0;
+// Cards with title, description and free entries: courses and partnerships.
+// ns: preview key prefix ('course' / 'partner'); offset: number of the first card.
+function cardsEditor(item, { list, ns, fields, offset = 0, what, fresh, addLabel }) {
   return h('div', { class: 'field list' },
     h('div', { class: 'field-label', text: item.label }),
     item.hint && h('p', { class: 'field-hint', text: item.hint }),
-    list.map((c, i) => h('div', { class: 'item', 'data-key': `course.${c.id}` },
+    list.map((c, i) => h('div', { class: 'item', 'data-key': `${ns}.${c.id}` },
       h('div', { class: 'item-head' },
         h('span', { class: 'item-num', text: String(offset + i + 1).padStart(2, '0') }),
-        h('span', { class: 'item-title', text: (c.it.t || 'Nuovo corso').replace(/<[^>]+>/g, '') }),
-        listActions(list, i, 'questo corso', rerender)),
-      COURSE_FIELDS[item.courses].map((f) => h('div', { class: 'subfield', 'data-key': `course.${c.id}.${f.f}` },
+        h('span', { class: 'item-title', text: (c.it.t || fresh).replace(/<[^>]+>/g, '') }),
+        listActions(list, i, what, rerender)),
+      fields.map((f) => h('div', { class: 'subfield', 'data-key': `${ns}.${c.id}.${f.f}` },
         h('div', { class: 'field-label small', text: f.label }),
         langPair(null, (l) => c[l]?.[f.f], (l, v) => {
           c[l] = c[l] || {};
           c[l][f.f] = v;
-          if (f.f === 't' && l === 'it') document.querySelector(`[data-key="course.${c.id}"] .item-title`).textContent = v.replace(/<[^>]+>/g, '') || 'Nuovo corso';
+          if (f.f === 't' && l === 'it') document.querySelector(`[data-key="${ns}.${c.id}"] .item-title`).textContent = v.replace(/<[^>]+>/g, '') || fresh;
         }, f))),
       h('div', { class: 'subfield' },
         h('div', { class: 'field-label small', text: 'Voci (Durata, Sessioni, Prezzo…)' }),
-        pairsEditor(c.specs, (j) => `course.${c.id}.spec.${j}`)))),
+        pairsEditor(c.specs, (j) => `${ns}.${c.id}.spec.${j}`)))),
     h('button', {
       type: 'button',
       class: 'add',
       onclick: () => {
-        const blank = Object.fromEntries(COURSE_FIELDS[item.courses].map((f) => [f.f, '']));
-        const id = `c${Date.now().toString(36)}`;
-        // a new course starts with the same entries as the first one in its group, values empty
+        const blank = Object.fromEntries(fields.map((f) => [f.f, '']));
+        const id = `${ns[0]}${Date.now().toString(36)}`;
+        // a new card starts with the same entries as the first one in its list, values empty
         const specs = (list[0]?.specs || []).map((p) => ({ it: { k: p.it.k, v: '' }, en: { k: p.en?.k ?? '', v: '' } }));
-        list.push({ id, it: { ...blank, t: 'Nuovo corso' }, en: { ...blank }, specs });
+        list.push({ id, it: { ...blank, t: fresh }, en: { ...blank }, specs });
         rerender();
-        focusKey(`course.${id}.t`, { select: true });
+        focusKey(`${ns}.${id}.t`, { select: true });
       },
-    }, icon('plus'), 'Aggiungi un corso'));
+    }, icon('plus'), addLabel));
 }
+
+const coursesEditor = (item) => cardsEditor(item, {
+  list: working.courses[item.courses], ns: 'course', fields: COURSE_FIELDS[item.courses],
+  offset: item.courses === 'altri' ? working.courses.percorsi.length : 0,
+  what: 'questo corso', fresh: 'Nuovo corso', addLabel: 'Aggiungi un corso',
+});
+
+const collabEditor = (item) => cardsEditor(item, {
+  list: working.collab, ns: 'partner', fields: COURSE_FIELDS.percorsi,
+  what: 'questa collaborazione', fresh: 'Nuova collaborazione', addLabel: 'Aggiungi una collaborazione',
+});
 
 // apply(p) takes a new photo or a new crop: { src, r, orig, crop }.
 function photoCard(x, apply, altKey, actions) {
@@ -829,7 +827,7 @@ function groupOf(key) {
   if (key.startsWith('course.') || key.startsWith('corsi.k.')) return key.startsWith('corsi.k.') ? 'etichette' : 'corsi';
   if (key.startsWith('faq.')) return 'faq';
   if (key.startsWith('meta.')) return 'corsi';
-  if (key.startsWith('collab.')) return 'collaborazioni';
+  if (key.startsWith('partner.')) return 'collaborazioni';
   if (key.startsWith('contact.lines.') || key.startsWith('contact.buttons.')) return 'contatti';
   if (key === 'newsletterPost') return 'newsletter';
   if (key === 'img.about') return 'chi-sono';

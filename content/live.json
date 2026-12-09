@@ -41,7 +41,9 @@
       "contact.write": "SCRIVICI",
       "footer.place": "Milano",
       "footer.privacy": "Privacy e cookie",
-      "footer.credits": ""
+      "footer.credits": "",
+      "collab.page": "Lavoriamo con chi ha qualcosa da raccontare sul vino: cantine, enoteche, ristoranti e aziende. Ogni collaborazione nasce da un’idea condivisa e da un pubblico curioso.",
+      "collab.all": "VEDI TUTTE LE COLLABORAZIONI"
     },
     "en": {
       "label.home": "",
@@ -84,7 +86,9 @@
       "contact.write": "EMAIL US",
       "footer.place": "Milan",
       "footer.privacy": "Privacy and cookies",
-      "footer.credits": ""
+      "footer.credits": "",
+      "collab.page": "We work with people who have something to say about wine: wineries, wine shops, restaurants and companies. Every partnership starts from a shared idea and a curious audience.",
+      "collab.all": "SEE ALL PARTNERSHIPS"
     }
   },
   "courses": {
@@ -475,20 +479,60 @@
   ],
   "collab": [
     {
-      "it": "Serate con i produttori",
-      "en": "Evenings with producers"
+      "id": "p1",
+      "it": {
+        "t": "Serate con i produttori",
+        "lead": "",
+        "more": ""
+      },
+      "en": {
+        "t": "Evenings with producers",
+        "lead": "",
+        "more": ""
+      },
+      "specs": []
     },
     {
-      "it": "Eventi privati",
-      "en": "Private events"
+      "id": "p2",
+      "it": {
+        "t": "Eventi privati",
+        "lead": "",
+        "more": ""
+      },
+      "en": {
+        "t": "Private events",
+        "lead": "",
+        "more": ""
+      },
+      "specs": []
     },
     {
-      "it": "Team building aziendali",
-      "en": "Corporate team building"
+      "id": "p3",
+      "it": {
+        "t": "Team building aziendali",
+        "lead": "",
+        "more": ""
+      },
+      "en": {
+        "t": "Corporate team building",
+        "lead": "",
+        "more": ""
+      },
+      "specs": []
     },
     {
-      "it": "Carte dei vini e consulenze",
-      "en": "Wine lists and consulting"
+      "id": "p4",
+      "it": {
+        "t": "Carte dei vini e consulenze",
+        "lead": "",
+        "more": ""
+      },
+      "en": {
+        "t": "Wine lists and consulting",
+        "lead": "",
+        "more": ""
+      },
+      "specs": []
     }
   ],
   "contacts": {
