@@ -99,8 +99,8 @@
   <link rel="icon" type="image/png" href="assets/logo-liquido.png">
   <link rel="preload" href="assets/fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <!--render:version--><meta name="content-version" content="1h2lzg4">
-  <link rel="preload" href="content/live.json?v=1h2lzg4" as="fetch" crossorigin><!--/render:version-->
+  <!--render:version--><meta name="content-version" content="m2b8io">
+  <link rel="preload" href="content/live.json?v=m2b8io" as="fetch" crossorigin><!--/render:version-->
   <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(l==='en'||location.search.indexOf('anteprima')>-1)document.documentElement.classList.add('content-pending')}catch(e){}</script>
 </head>
 <body>
@@ -173,10 +173,10 @@
       <h2 class="visually-hidden" data-i18n="label.collaborazioni">Collaborazioni</h2>
       <p class="body-text reveal" data-i18n="collab.intro">Lavoriamo con chi ha qualcosa da raccontare sul vino: cantine, enoteche, ristoranti e aziende. Ogni collaborazione nasce da un’idea condivisa e da un pubblico curioso.</p>
       <ul class="tags reveal">
-        <li data-i18n="collab.t1">Serate con i produttori</li>
-        <li data-i18n="collab.t2">Eventi privati</li>
-        <li data-i18n="collab.t3">Team building aziendali</li>
-        <li data-i18n="collab.t4">Carte dei vini e consulenze</li>
+        <!--render:collab--><li data-i18n="collab.0">Serate con i produttori</li>
+        <li data-i18n="collab.1">Eventi privati</li>
+        <li data-i18n="collab.2">Team building aziendali</li>
+        <li data-i18n="collab.3">Carte dei vini e consulenze</li><!--/render:collab-->
       </ul>
       <div class="gallery reveal">
         <!--render:gallery:collaborazioni--><img src="assets/foto/terrazza-dal-basso.jpg" data-i18n-alt="img.collaborazioni.0" alt="La terrazza vista dal basso" style="--r:0.75" loading="lazy">
@@ -226,18 +226,19 @@
     <section id="contatti" class="section contact" data-label="label.contatti">
       <h2 class="visually-hidden" data-i18n="label.contatti">Contatti</h2>
       <p class="body-text contact-info reveal">
-        <a href="mailto:chiara.asselta@gmail.com">chiara.asselta@gmail.com</a><br>
-        <a href="tel:+393386965363">+39 338 696 5363</a>
+        <!--render:contact-lines--><a href="mailto:chiara.asselta@gmail.com" data-i18n="contact.lines.0">chiara.asselta@gmail.com</a><br>
+        <a href="tel:+393386965363" data-i18n="contact.lines.1">+39 338 696 5363</a><!--/render:contact-lines-->
       </p>
       <div class="pills">
-        <a class="pill" href="mailto:chiara.asselta@gmail.com" data-i18n="contact.write">SCRIVICI</a>
-        <a class="pill" href="https://wa.me/393386965363" target="_blank" rel="noopener">WHATSAPP</a>
-        <a class="pill" href="https://substack.com/@chiaraasselta" target="_blank" rel="noopener">SUBSTACK</a>
+        <!--render:contact-buttons--><a class="pill" href="mailto:chiara.asselta@gmail.com" data-i18n="contact.buttons.0">SCRIVICI</a>
+        <a class="pill" href="https://wa.me/393386965363" target="_blank" rel="noopener" data-i18n="contact.buttons.1">WHATSAPP</a>
+        <a class="pill" href="https://substack.com/@chiaraasselta" target="_blank" rel="noopener" data-i18n="contact.buttons.2">SUBSTACK</a><!--/render:contact-buttons-->
       </div>
       <footer class="footer">
         <img class="footer-logo" src="assets/logo.svg" alt="La Sputacchiera">
         <small data-i18n="footer.place">Milano</small>
         <a class="legal-link" href="privacy.html" data-i18n="footer.privacy">Privacy e cookie</a>
+        <p class="credits" data-i18n="footer.credits"></p>
       </footer>
     </section>
   </main>

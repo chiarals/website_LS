@@ -27,22 +27,10 @@
       "corsi.all": "VEDI TUTTI I CORSI",
       "corsi.g1": "Percorsi",
       "corsi.g2": "Oppure",
-      "corsi.k.durata": "Durata",
-      "corsi.k.sessioni": "Sessioni",
-      "corsi.k.quando": "Quando",
-      "corsi.k.dove": "Dove",
-      "corsi.k.partecipanti": "Partecipanti",
-      "corsi.quando": "lo decidi tu, mandami una proposta e ci mettiamo d’accordo",
-      "corsi.dove": "Milano, zona San Siro o zona City Life, in casa privata",
-      "corsi.partecipanti": "da 1 a 4 massimo",
       "corsi.n1": "Ogni corso è modulabile e scalabile, secondo necessità.",
       "corsi.n2": "Se si acquistano più corsi, verranno fatti ulteriori sconti, da valutare caso per caso.",
       "degustazioni.intro": "Serate a tema dedicate a regioni e produttori che si incontrano di rado: cinque vini, qualcosa da mangiare e le storie di chi li fa. In casa, a Milano, con sei-dieci persone attorno allo stesso tavolo.",
       "collab.intro": "Lavoriamo con chi ha qualcosa da raccontare sul vino: cantine, enoteche, ristoranti e aziende. Ogni collaborazione nasce da un’idea condivisa e da un pubblico curioso.",
-      "collab.t1": "Serate con i produttori",
-      "collab.t2": "Eventi privati",
-      "collab.t3": "Team building aziendali",
-      "collab.t4": "Carte dei vini e consulenze",
       "nl.desc": "Riflessioni, storie e approfondimenti scaturiti dal mondo del vino e dell’alcol. Senza tecnicismi e note di degustazione. Esce senza cadenza fissa, quando ho qualcosa da dire.",
       "nl.email": "La tua email",
       "nl.subscribe": "ISCRIVITI",
@@ -52,7 +40,8 @@
       "nl.read": "Leggi su Substack",
       "contact.write": "SCRIVICI",
       "footer.place": "Milano",
-      "footer.privacy": "Privacy e cookie"
+      "footer.privacy": "Privacy e cookie",
+      "footer.credits": ""
     },
     "en": {
       "label.home": "",
@@ -81,22 +70,10 @@
       "corsi.all": "SEE ALL COURSES",
       "corsi.g1": "Courses",
       "corsi.g2": "Or",
-      "corsi.k.durata": "Length",
-      "corsi.k.sessioni": "Sessions",
-      "corsi.k.quando": "When",
-      "corsi.k.dove": "Where",
-      "corsi.k.partecipanti": "Participants",
-      "corsi.quando": "you decide: send me a proposal and we’ll agree on it",
-      "corsi.dove": "Milan, San Siro or CityLife area, in a private home",
-      "corsi.partecipanti": "from 1 to 4 at most",
       "corsi.n1": "Every course can be adapted and scaled as needed.",
       "corsi.n2": "Book more than one course and you get a further discount, agreed case by case.",
       "degustazioni.intro": "Themed evenings on regions and producers you rarely come across: five wines, something to eat and the stories of the people who make them. At home in Milan, six to ten people around one table.",
       "collab.intro": "We work with people who have something to say about wine: wineries, wine shops, restaurants and companies. Every partnership starts from a shared idea and a curious audience.",
-      "collab.t1": "Evenings with producers",
-      "collab.t2": "Private events",
-      "collab.t3": "Corporate team building",
-      "collab.t4": "Wine lists and consulting",
       "nl.desc": "Thoughts, stories and deep dives from the world of wine and spirits. No jargon, no tasting notes. It comes out whenever there is something worth saying. Written in Italian.",
       "nl.email": "Your email",
       "nl.subscribe": "SUBSCRIBE",
@@ -106,7 +83,8 @@
       "nl.read": "Read on Substack",
       "contact.write": "EMAIL US",
       "footer.place": "Milan",
-      "footer.privacy": "Privacy and cookies"
+      "footer.privacy": "Privacy and cookies",
+      "footer.credits": ""
     }
   },
   "courses": {
@@ -116,68 +94,140 @@
         "it": {
           "t": "Corso base di introduzione al vino",
           "lead": "Per chi non ne sa niente, ma vuole imparare concretamente a scegliere i vini, senza prendere delle sòle.",
-          "more": "Una spruzzata di teoria sui fondamentali e degustazione di 7 o 8 vini da vitigni internazionali (es: Chardonnay, Pinot Nero) o italiani (es: Trebbiano, Nebbiolo), a tua scelta.",
-          "dur": "8h",
-          "ses": "3 da 2,5h circa o 4 da 2h, da concordare"
+          "more": "Una spruzzata di teoria sui fondamentali e degustazione di 7 o 8 vini da vitigni internazionali (es: Chardonnay, Pinot Nero) o italiani (es: Trebbiano, Nebbiolo), a tua scelta."
         },
         "en": {
           "t": "Introduction to wine",
           "lead": "For people who know nothing about wine but want to learn, in practice, how to choose a bottle without getting ripped off.",
-          "more": "A sprinkle of theory on the fundamentals and a tasting of 7 or 8 wines from international grapes (e.g. Chardonnay, Pinot Noir) or Italian ones (e.g. Trebbiano, Nebbiolo), your choice.",
-          "dur": "8h",
-          "ses": "3 of about 2.5h or 4 of 2h, to be agreed"
-        }
+          "more": "A sprinkle of theory on the fundamentals and a tasting of 7 or 8 wines from international grapes (e.g. Chardonnay, Pinot Noir) or Italian ones (e.g. Trebbiano, Nebbiolo), your choice."
+        },
+        "specs": [
+          {
+            "it": {
+              "k": "Durata",
+              "v": "8h"
+            },
+            "en": {
+              "k": "Length",
+              "v": "8h"
+            }
+          },
+          {
+            "it": {
+              "k": "Sessioni",
+              "v": "3 da 2,5h circa o 4 da 2h, da concordare"
+            },
+            "en": {
+              "k": "Sessions",
+              "v": "3 of about 2.5h or 4 of 2h, to be agreed"
+            }
+          }
+        ]
       },
       {
         "id": "c2",
         "it": {
           "t": "Focus bollicine",
           "lead": "Per gli amanti delle bolle, faremo una carrellata dei principali vini spumanti del mondo, degustando 8 vini ed evidenziando le differenze tra gli stili.",
-          "more": "Tra il Prosecco del baretto sotto casa o il Dom Pérignon c’è un ventaglio di possibilità che ti aspetta. Non adatto a chi non sa nulla di vino, un’infarinatura dei fondamentali è d’obbligo. Se hai dubbi, possiamo decidere insieme se hai un livello adeguato.",
-          "dur": "6h",
-          "ses": "3 da 2h"
+          "more": "Tra il Prosecco del baretto sotto casa o il Dom Pérignon c’è un ventaglio di possibilità che ti aspetta. Non adatto a chi non sa nulla di vino, un’infarinatura dei fondamentali è d’obbligo. Se hai dubbi, possiamo decidere insieme se hai un livello adeguato."
         },
         "en": {
           "t": "Focus: sparkling wines",
           "lead": "For bubble lovers: a tour of the world’s main sparkling wines, tasting 8 of them and bringing out the differences between styles.",
-          "more": "Between the Prosecco from the bar downstairs and Dom Pérignon, there’s a whole range waiting for you. Not for complete beginners: a grounding in the fundamentals is a must. If you’re unsure, we can decide together whether your level is right.",
-          "dur": "6h",
-          "ses": "3 of 2h"
-        }
+          "more": "Between the Prosecco from the bar downstairs and Dom Pérignon, there’s a whole range waiting for you. Not for complete beginners: a grounding in the fundamentals is a must. If you’re unsure, we can decide together whether your level is right."
+        },
+        "specs": [
+          {
+            "it": {
+              "k": "Durata",
+              "v": "6h"
+            },
+            "en": {
+              "k": "Length",
+              "v": "6h"
+            }
+          },
+          {
+            "it": {
+              "k": "Sessioni",
+              "v": "3 da 2h"
+            },
+            "en": {
+              "k": "Sessions",
+              "v": "3 of 2h"
+            }
+          }
+        ]
       },
       {
         "id": "c3",
         "it": {
           "t": "Focus vini dolci e fortificati",
           "lead": "Per veri/e edonisti/e, per chi sa aspettare e ama la #vitalenta.",
-          "more": "Se saprai osare, sarà un viaggio che ti farà raggiungere vette di gusto inesplorate, fidati! Ben 13 vini in degustazione, anche qui faremo una carrellata dei migliori esempi al mondo, evidenziandone le caratteristiche. Non adatto a chi non sa nulla di vino, un’infarinatura dei fondamentali è d’obbligo. Se hai dubbi, possiamo decidere insieme se hai un livello adeguato.",
-          "dur": "6h",
-          "ses": "3 da 2h"
+          "more": "Se saprai osare, sarà un viaggio che ti farà raggiungere vette di gusto inesplorate, fidati! Ben 13 vini in degustazione, anche qui faremo una carrellata dei migliori esempi al mondo, evidenziandone le caratteristiche. Non adatto a chi non sa nulla di vino, un’infarinatura dei fondamentali è d’obbligo. Se hai dubbi, possiamo decidere insieme se hai un livello adeguato."
         },
         "en": {
           "t": "Focus: sweet and fortified wines",
           "lead": "For true hedonists, for those who can wait and love the #slowlife.",
-          "more": "If you dare, it will take you to unexplored peaks of flavour, trust me! No fewer than 13 wines to taste, again a tour of the best examples in the world and what makes each one special. Not for complete beginners: a grounding in the fundamentals is a must. If you’re unsure, we can decide together whether your level is right.",
-          "dur": "6h",
-          "ses": "3 of 2h"
-        }
+          "more": "If you dare, it will take you to unexplored peaks of flavour, trust me! No fewer than 13 wines to taste, again a tour of the best examples in the world and what makes each one special. Not for complete beginners: a grounding in the fundamentals is a must. If you’re unsure, we can decide together whether your level is right."
+        },
+        "specs": [
+          {
+            "it": {
+              "k": "Durata",
+              "v": "6h"
+            },
+            "en": {
+              "k": "Length",
+              "v": "6h"
+            }
+          },
+          {
+            "it": {
+              "k": "Sessioni",
+              "v": "3 da 2h"
+            },
+            "en": {
+              "k": "Sessions",
+              "v": "3 of 2h"
+            }
+          }
+        ]
       },
       {
         "id": "cmx35tnl8",
         "it": {
           "t": "Corso Base Online",
           "lead": "Il corso base, da casa tua.",
-          "more": "Prima dell'inizio, ricevi a casa i campioncini dei vini che assaggeremo insieme: formato da 100 ml, scelti da me tra produttori e produttrici artigianali, in base alla disponibilità.",
-          "dur": "8h",
-          "ses": "4 da 1.5h + 1 da 2h"
+          "more": "Prima dell'inizio, ricevi a casa i campioncini dei vini che assaggeremo insieme: formato da 100 ml, scelti da me tra produttori e produttrici artigianali, in base alla disponibilità."
         },
         "en": {
           "t": "Introduction to wine - Online",
           "lead": "The introductory course, from your home.",
-          "more": "Before we start, you'll receive samples of the wines we'll taste together: 100 ml each, chosen by me from small artisan producers, depending on availability.",
-          "dur": "8h",
-          "ses": "4 of 1.5h + 1 of 2h"
-        }
+          "more": "Before we start, you'll receive samples of the wines we'll taste together: 100 ml each, chosen by me from small artisan producers, depending on availability."
+        },
+        "specs": [
+          {
+            "it": {
+              "k": "Durata",
+              "v": "8h"
+            },
+            "en": {
+              "k": "Length",
+              "v": "8h"
+            }
+          },
+          {
+            "it": {
+              "k": "Sessioni",
+              "v": "4 da 1.5h + 1 da 2h"
+            },
+            "en": {
+              "k": "Sessions",
+              "v": "4 of 1.5h + 1 of 2h"
+            }
+          }
+        ]
       }
     ],
     "altri": [
@@ -190,7 +240,8 @@
         "en": {
           "t": "Tailored",
           "lead": "A course we design together around a theme, a grape or a region you are curious about. For you or your group."
-        }
+        },
+        "specs": []
       },
       {
         "id": "regalo",
@@ -201,7 +252,8 @@
         "en": {
           "t": "As a gift",
           "lead": "A course or an evening as a present, for wine lovers or for someone who wants to get started."
-        }
+        },
+        "specs": []
       }
     ]
   },
@@ -379,7 +431,8 @@
       "alt": {
         "it": "Chiara durante una degustazione in terrazza",
         "en": "Chiara during a tasting on the terrace"
-      }
+      },
+      "r": 0.846
     }
   },
   "newsletterPost": {
@@ -387,5 +440,86 @@
     "url": "https://lasputacchiera.substack.com/p/arak-ghoul-e-alambicchi",
     "src": "assets/foto/newsletter-arak.jpg",
     "thumb": "assets/foto/newsletter-arak-thumb.jpg"
+  },
+  "courseMeta": [
+    {
+      "it": {
+        "k": "Quando",
+        "v": "lo decidi tu, mandami una proposta e ci mettiamo d’accordo"
+      },
+      "en": {
+        "k": "When",
+        "v": "you decide: send me a proposal and we’ll agree on it"
+      }
+    },
+    {
+      "it": {
+        "k": "Dove",
+        "v": "Milano, zona San Siro o zona City Life, in casa privata"
+      },
+      "en": {
+        "k": "Where",
+        "v": "Milan, San Siro or CityLife area, in a private home"
+      }
+    },
+    {
+      "it": {
+        "k": "Partecipanti",
+        "v": "da 1 a 4 massimo"
+      },
+      "en": {
+        "k": "Participants",
+        "v": "from 1 to 4 at most"
+      }
+    }
+  ],
+  "collab": [
+    {
+      "it": "Serate con i produttori",
+      "en": "Evenings with producers"
+    },
+    {
+      "it": "Eventi privati",
+      "en": "Private events"
+    },
+    {
+      "it": "Team building aziendali",
+      "en": "Corporate team building"
+    },
+    {
+      "it": "Carte dei vini e consulenze",
+      "en": "Wine lists and consulting"
+    }
+  ],
+  "contacts": {
+    "lines": [
+      {
+        "it": "chiara.asselta@gmail.com",
+        "en": "",
+        "url": "chiara.asselta@gmail.com"
+      },
+      {
+        "it": "+39 338 696 5363",
+        "en": "",
+        "url": "+39 338 696 5363"
+      }
+    ],
+    "buttons": [
+      {
+        "it": "SCRIVICI",
+        "en": "EMAIL US",
+        "url": "chiara.asselta@gmail.com"
+      },
+      {
+        "it": "WHATSAPP",
+        "en": "",
+        "url": "https://wa.me/393386965363"
+      },
+      {
+        "it": "SUBSTACK",
+        "en": "",
+        "url": "https://substack.com/@chiaraasselta"
+      }
+    ]
   }
 }

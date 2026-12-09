@@ -1,4 +1,4 @@
-import { REPO, flatTexts, renderBlock } from './render.js';
+import { REPO, flatTexts, renderBlock, upgrade } from './render.js';
 
 const sections = [...document.querySelectorAll('.section')];
 const label = document.querySelector('.section-label');
@@ -21,18 +21,18 @@ async function fetchJson(url, init) {
   return r.json();
 }
 
-function loadLive() {
+async function loadLive() {
   const v = document.querySelector('meta[name="content-version"]')?.content || '';
-  return fetchJson(`content/live.json?v=${v}`);
+  return upgrade(await fetchJson(`content/live.json?v=${v}`));
 }
 
 // The draft is read straight from GitHub, so it shows up the moment it is saved,
 // without waiting for the site to be rebuilt. No draft means nothing to preview: show the live site.
 async function loadDraft() {
   try {
-    if (LOCAL) return await fetchJson(`content/draft.json?t=${Date.now()}`, { cache: 'no-store' });
-    return await fetchJson(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/content/draft.json?ref=${REPO.branch}&t=${Date.now()}`,
-      { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (LOCAL) return upgrade(await fetchJson(`content/draft.json?t=${Date.now()}`, { cache: 'no-store' }));
+    return upgrade(await fetchJson(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/content/draft.json?ref=${REPO.branch}&t=${Date.now()}`,
+      { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }));
   } catch (e) {
     return null;
   }

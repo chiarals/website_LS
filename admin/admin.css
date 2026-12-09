@@ -120,18 +120,42 @@ textarea::placeholder { color: rgba(32, 36, 42, 0.35); }
 .icon-btn { border: 0; padding: 0.4rem; border-radius: 6px; }
 @media (hover: hover) { .icon-btn:not(:disabled):hover { background: var(--paper); color: var(--red); } }
 .add { margin-top: 0.3rem; border-style: dashed; }
+/* entries inside a list: course details, Corsi info, partnerships, contacts */
+.pairs { display: flex; flex-direction: column; gap: 0.5rem; }
+.pair { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.6rem 0.6rem; margin-bottom: 0.5rem; }
+.pairs .pair { background: var(--paper); margin-bottom: 0; }
+.pair-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.2rem; }
+.pair .subfield { margin-top: 0.4rem; }
+.pairs .add { align-self: flex-start; margin-top: 0; }
 
 /* photos */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.6rem; margin-bottom: 0.6rem; }
 .photos.single { grid-template-columns: minmax(0, 15rem); }
 .photo { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem; }
 .photo-img { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
-.photo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .photo-replace {
   position: absolute; inset: auto 0.4rem 0.4rem auto; display: inline-flex; align-items: center; gap: 0.35rem;
   background: rgba(243, 238, 228, 0.92); border-radius: 999px; padding: 0.25rem 0.6rem; font-size: 12px;
 }
-.photo .item-actions { justify-content: flex-end; margin-top: 0.3rem; }
+.photo-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; margin-top: 0.3rem; }
+.photo-tools .item-actions { margin-left: auto; }
+.crop-btn { border-color: var(--line); padding: 0.3rem 0.65rem; font-size: 12px; }
+
+/* cropping */
+.dialog.wide { width: min(56rem, calc(100% - 2rem)); }
+.crop-ratios { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+.crop-ratios button { border-color: var(--line); padding: 0.3rem 0.7rem; font-size: 12px; }
+.crop-ratios button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.crop-stage { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.crop-stage img { display: block; max-width: 100%; max-height: 58vh; }
+.crop-box { position: absolute; box-shadow: 0 0 0 200vmax rgba(32, 36, 42, 0.55); outline: 1px solid #fff; cursor: move; }
+.crop-handle { position: absolute; width: 22px; height: 22px; border: 3px solid #fff; }
+.crop-handle.nw { left: -3px; top: -3px; border-right: 0; border-bottom: 0; cursor: nwse-resize; }
+.crop-handle.ne { right: -3px; top: -3px; border-left: 0; border-bottom: 0; cursor: nesw-resize; }
+.crop-handle.sw { left: -3px; bottom: -3px; border-right: 0; border-top: 0; cursor: nesw-resize; }
+.crop-handle.se { right: -3px; bottom: -3px; border-left: 0; border-top: 0; cursor: nwse-resize; }
+.crop-size { text-align: center; font-size: 12px !important; color: var(--muted); margin: 0.5rem 0 0.75rem !important; }
 .photo .lang { grid-template-columns: 1.6rem minmax(0, 1fr); }
 .photo textarea { font-size: 13px; }
 

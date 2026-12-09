@@ -5,7 +5,7 @@
 //   live    content/live.json, what visitors see
 //   saved   content/draft.json, the saved draft (or live when there is none)
 //   working what is on screen now, not saved yet
-import { PAGES, bakePage, buildLlms } from '../render.js';
+import { PAGES, bakePage, buildLlms, upgrade } from '../render.js';
 import { GROUPS, COURSE_FIELDS, PREVIEW_PAGES } from './schema.js';
 import { GitHubStore, LocalStore } from './store.js';
 import { lock, unlock } from './crypto.js';
@@ -49,6 +49,7 @@ const ICON = {
   plus: '<path d="M8 3v10M3 8h10"/>',
   image: '<rect x="2" y="3" width="12" height="10" rx="1"/><path d="m2.5 11.5 3.5-3.5 3 3 2-2 2.5 2.5"/>',
   external: '<path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5"/>',
+  crop: '<path d="M4.5 1.5v10h10M1.5 4.5h10v10"/>',
 };
 const icon = (name) => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -71,9 +72,9 @@ const fromEdit = (text) => text
   .replace(/\n/g, '<br>');
 
 // ---------- Dialogs and notices ----------
-function dialog({ title, body, buttons }) {
+function dialog({ title, body, buttons, wide = false }) {
   return new Promise((done) => {
-    const d = h('dialog', { class: 'dialog' },
+    const d = h('dialog', { class: `dialog${wide ? ' wide' : ''}` },
       h('h2', { text: title }),
       typeof body === 'string' ? h('p', { text: body }) : body,
       h('div', { class: 'dialog-actions' }, buttons.map((b) =>
@@ -272,10 +273,10 @@ async function openEditor() {
   $('#gate').hidden = true;
   $('#app').hidden = false;
   await run('Carico il sito…', async () => {
-    live = JSON.parse(await store.read('content/live.json'));
+    live = upgrade(JSON.parse(await store.read('content/live.json')));
     const draft = await store.read('content/draft.json');
     draftExists = !!draft;
-    saved = draft ? JSON.parse(draft) : clone(live);
+    saved = draft ? upgrade(JSON.parse(draft)) : clone(live);
     working = clone(saved);
   });
   if (!working) return;
@@ -315,8 +316,10 @@ window.addEventListener('beforeunload', (e) => {
 // Every photo path the content uses.
 function photoPaths(c) {
   const out = new Set();
-  for (const list of Object.values(c.galleries)) list.forEach((x) => out.add(x.src));
+  // orig: the uncropped photo, kept so a crop can always be redone from the whole picture
+  for (const list of Object.values(c.galleries)) list.forEach((x) => { out.add(x.src); if (x.orig) out.add(x.orig); });
   out.add(c.images.about.src);
+  if (c.images.about.orig) out.add(c.images.about.orig);
   out.add(c.newsletterPost.src);
   if (c.newsletterPost.thumb) out.add(c.newsletterPost.thumb);
   return out;
@@ -408,7 +411,7 @@ async function showVersions() {
 
 async function pickVersion(sha) {
   await run('Carico la versione…', async () => {
-    working = JSON.parse(await store.readAt('content/live.json', sha));
+    working = upgrade(JSON.parse(await store.readAt('content/live.json', sha)));
     openGroup(group);
     changed();
     notice('Versione caricata. Salva la bozza e pubblica per rimetterla online.');
@@ -432,7 +435,132 @@ async function readPhoto(file, max = 2000) {
   const slug = file.name.replace(/\.[^.]+$/, '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'foto';
   const path = `assets/foto/uploads/${new Date().toISOString().slice(0, 10)}-${slug}-${Math.random().toString(36).slice(2, 6)}.jpg`;
   photos[path] = data;
-  return { src: path, r: Math.round((w / hgt) * 1000) / 1000 };
+  return { src: path, r: Math.round((w / hgt) * 1000) / 1000, orig: undefined, crop: undefined };
+}
+
+// ---------- Cropping ----------
+// Chiara frames a photo by dragging a box over it. The cropped picture becomes a new file;
+// the whole one stays as x.orig with the box in x.crop, so she can always reframe it later.
+const RATIOS = [
+  { label: 'Libero', r: null },
+  { label: 'Quadrato', r: 1 },
+  { label: 'Verticale 4:5', r: 4 / 5 },
+  { label: 'Verticale 3:4', r: 3 / 4 },
+  { label: 'Verticale 2:3', r: 2 / 3 },
+  { label: 'Orizzontale 4:3', r: 4 / 3 },
+  { label: 'Orizzontale 3:2', r: 3 / 2 },
+  { label: 'Panoramico 16:9', r: 16 / 9 },
+];
+
+function loadImage(src) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => ok(img);
+    img.onerror = () => fail(new Error('Non riesco ad aprire la foto per ritagliarla.'));
+    img.src = src;
+  });
+}
+
+async function cropPhoto(x, apply) {
+  const source = x.orig || x.src;
+  let img;
+  await run('Apro la foto…', async () => { img = await loadImage(photoUrl(source)); });
+  if (!img) return;
+  const W = img.naturalWidth;
+  const H = img.naturalHeight;
+  // the box, in fractions of the whole photo
+  let box = x.crop ? { ...x.crop } : { x: 0, y: 0, w: 1, h: 1 };
+  let ratio = null;
+
+  const pic = h('img', { src: img.src, alt: '', draggable: 'false' });
+  const frameEl = h('div', { class: 'crop-box' }, ['nw', 'ne', 'sw', 'se'].map((c) => h('span', { class: `crop-handle ${c}`, 'data-corner': c })));
+  const stage = h('div', { class: 'crop-stage' }, pic, frameEl);
+  const size = h('p', { class: 'crop-size' });
+  const draw = () => {
+    Object.assign(frameEl.style, { left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.w * 100}%`, height: `${box.h * 100}%` });
+    const full = box.w > 0.999 && box.h > 0.999;
+    size.textContent = full ? 'Foto intera' : `${Math.round(box.w * W)} × ${Math.round(box.h * H)} pixel`;
+  };
+  // Largest box of the chosen shape, centred on the current one.
+  const setRatio = (r) => {
+    ratio = r;
+    chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.r === String(r) ? 'true' : 'false'));
+    if (!r) return;
+    let w = 1;
+    let hh = (W / H) / r;
+    if (hh > 1) { w = 1 / hh; hh = 1; }
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    box = { w, h: hh, x: Math.min(Math.max(cx - w / 2, 0), 1 - w), y: Math.min(Math.max(cy - hh / 2, 0), 1 - hh) };
+    draw();
+  };
+  const chips = RATIOS.map((o) => h('button', { type: 'button', 'data-r': String(o.r), onclick: () => setRatio(o.r) }, o.label));
+  const whole = h('button', { type: 'button', onclick: () => { box = { x: 0, y: 0, w: 1, h: 1 }; setRatio(null); draw(); } }, 'Foto intera');
+
+  // Dragging: inside the box moves it, a corner resizes it (keeping the shape if one is chosen).
+  stage.addEventListener('pointerdown', (e) => {
+    const corner = e.target.dataset.corner;
+    if (!corner && e.target !== frameEl) return;
+    e.preventDefault();
+    stage.setPointerCapture(e.pointerId);
+    const rect = pic.getBoundingClientRect();
+    const start = { ...box };
+    const px = (ev) => ({ x: (ev.clientX - rect.left) / rect.width, y: (ev.clientY - rect.top) / rect.height });
+    const p0 = px(e);
+    const min = 40 / Math.min(rect.width, rect.height);
+    const move = (ev) => {
+      const p = px(ev);
+      if (!corner) {
+        box.x = Math.min(Math.max(start.x + p.x - p0.x, 0), 1 - start.w);
+        box.y = Math.min(Math.max(start.y + p.y - p0.y, 0), 1 - start.h);
+      } else {
+        const right = corner.includes('e');
+        const down = corner.includes('s');
+        const ax = right ? start.x : start.x + start.w; // the opposite corner stays put
+        const ay = down ? start.y : start.y + start.h;
+        let w = Math.min(Math.max(right ? p.x - ax : ax - p.x, min), right ? 1 - ax : ax);
+        let hh = Math.min(Math.max(down ? p.y - ay : ay - p.y, min), down ? 1 - ay : ay);
+        if (ratio) {
+          const k = (W / H) / ratio; // box height for a width of 1, in fractions
+          if (w * k > hh) w = hh / k; else hh = w * k;
+        }
+        box = { x: right ? ax : ax - w, y: down ? ay : ay - hh, w, h: hh };
+      }
+      draw();
+    };
+    const end = () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerup', end); stage.removeEventListener('pointercancel', end); };
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+  });
+
+  draw();
+  setRatio(null);
+  const ok = await dialog({
+    title: 'Ritaglia la foto',
+    wide: true,
+    body: h('div', { class: 'cropper' },
+      h('p', { text: 'Trascina il riquadro per spostarlo e gli angoli per ingrandirlo o rimpicciolirlo. Sul sito si vede solo la parte dentro il riquadro, con la sua forma.' }),
+      h('div', { class: 'crop-ratios' }, whole, chips),
+      stage, size),
+    buttons: [{ label: 'Annulla', value: false }, { label: 'Usa questo ritaglio', value: true, kind: 'primary' }],
+  });
+  if (!ok) return;
+  if (box.w > 0.999 && box.h > 0.999) {
+    apply({ src: source, r: Math.round((W / H) * 1000) / 1000, orig: undefined, crop: undefined });
+    return;
+  }
+  const sw = Math.round(box.w * W);
+  const sh = Math.round(box.h * H);
+  const canvas = h('canvas', { width: sw, height: sh });
+  canvas.getContext('2d').drawImage(img, Math.round(box.x * W), Math.round(box.y * H), sw, sh, 0, 0, sw, sh);
+  const data = canvas.toDataURL('image/jpeg', 0.88);
+  const base = source.split('/').pop().replace(/\.[^.]+$/, '').replace(/-ritaglio-\w+$/, '').slice(0, 40);
+  const path = `assets/foto/uploads/${base}-ritaglio-${Math.random().toString(36).slice(2, 6)}.jpg`;
+  photos[path] = data;
+  const round = (n) => Math.round(n * 10000) / 10000;
+  apply({ src: path, r: Math.round((sw / sh) * 1000) / 1000, orig: source, crop: { x: round(box.x), y: round(box.y), w: round(box.w), h: round(box.h) } });
 }
 
 function choosePhoto(onPhoto) {
@@ -477,6 +605,7 @@ function autosize(el) {
 function textField(item) {
   return h('div', { class: 'field', 'data-key': item.key },
     h('div', { class: 'field-label', text: item.label }),
+    item.hint && h('p', { class: 'field-hint', text: item.hint }),
     langPair(item.key, (l) => working.texts[l][item.key], (l, v) => { working.texts[l][item.key] = v; }, item));
 }
 
@@ -502,6 +631,60 @@ function rerender() {
   changed();
 }
 
+// A list of label/value pairs (Durata: 8h, Prezzo: …), each in Italian and English.
+// key(i) is the preview key of entry i: clicking it on the site opens the right field.
+function pairsEditor(list, key, { addLabel = 'Aggiungi una voce', blank = () => ({ it: { k: '', v: '' }, en: { k: '', v: '' } }) } = {}) {
+  return h('div', { class: 'pairs' },
+    list.map((p, i) => h('div', { class: 'pair', 'data-key': key(i) },
+      h('div', { class: 'pair-head' },
+        h('span', { class: 'item-num', text: `Voce ${i + 1}` }),
+        listActions(list, i, 'questa voce', rerender)),
+      h('div', { class: 'subfield', 'data-key': `${key(i)}.k` }, h('div', { class: 'field-label small', text: 'Nome (es. Durata, Prezzo)' }),
+        langPair(null, (l) => p[l]?.k, (l, v) => { p[l] = p[l] || {}; p[l].k = v; })),
+      h('div', { class: 'subfield', 'data-key': `${key(i)}.v` }, h('div', { class: 'field-label small', text: 'Testo' }),
+        langPair(null, (l) => p[l]?.v, (l, v) => { p[l] = p[l] || {}; p[l].v = v; })))),
+    h('button', { type: 'button', class: 'add', onclick: () => { list.push(blank()); rerender(); focusKey(`${key(list.length - 1)}.k`); } }, icon('plus'), addLabel));
+}
+
+function metaEditor(item) {
+  return h('div', { class: 'field list' },
+    h('div', { class: 'field-label', text: item.label }),
+    item.hint && h('p', { class: 'field-hint', text: item.hint }),
+    pairsEditor(working.courseMeta, (i) => `meta.${i}`));
+}
+
+// One line of text per entry (Collaborazioni), Italian and English.
+function collabEditor(item) {
+  const list = working.collab;
+  return h('div', { class: 'field list' },
+    h('div', { class: 'field-label', text: item.label }),
+    list.map((x, i) => h('div', { class: 'pair', 'data-key': `collab.${i}` },
+      h('div', { class: 'pair-head' },
+        h('span', { class: 'item-num', text: String(i + 1).padStart(2, '0') }),
+        listActions(list, i, 'questa voce', rerender)),
+      langPair(null, (l) => x[l], (l, v) => { x[l] = v; }))),
+    h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '' }); rerender(); focusKey(`collab.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
+}
+
+// Contacts: what the visitor reads and where the link takes them.
+function contactsEditor(item) {
+  const g = item.contacts;
+  const list = working.contacts[g];
+  return h('div', { class: 'field list' },
+    h('div', { class: 'field-label', text: item.label }),
+    item.hint && h('p', { class: 'field-hint', text: item.hint }),
+    list.map((x, i) => h('div', { class: 'pair', 'data-key': `contact.${g}.${i}` },
+      h('div', { class: 'pair-head' },
+        h('span', { class: 'item-num', text: String(i + 1).padStart(2, '0') }),
+        listActions(list, i, 'questa voce', rerender)),
+      h('div', { class: 'field-label small', text: 'Testo' }),
+      langPair(null, (l) => x[l], (l, v) => { x[l] = v; }),
+      h('label', { class: 'subfield' },
+        h('div', { class: 'field-label small', text: 'Link' }),
+        Object.assign(h('input', { type: 'text', inputmode: 'url', placeholder: 'es. https://www.instagram.com/lasputacchiera', oninput: (e) => { x.url = e.target.value.trim(); changed(); } }), { value: x.url || '' })))),
+    h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '', url: '' }); rerender(); focusKey(`contact.${g}.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
+}
+
 function coursesEditor(item) {
   const list = working.courses[item.courses];
   const offset = item.courses === 'altri' ? working.courses.percorsi.length : 0;
@@ -519,26 +702,34 @@ function coursesEditor(item) {
           c[l] = c[l] || {};
           c[l][f.f] = v;
           if (f.f === 't' && l === 'it') document.querySelector(`[data-key="course.${c.id}"] .item-title`).textContent = v.replace(/<[^>]+>/g, '') || 'Nuovo corso';
-        }, f))))),
+        }, f))),
+      h('div', { class: 'subfield' },
+        h('div', { class: 'field-label small', text: 'Voci (Durata, Sessioni, Prezzo…)' }),
+        pairsEditor(c.specs, (j) => `course.${c.id}.spec.${j}`)))),
     h('button', {
       type: 'button',
       class: 'add',
       onclick: () => {
         const blank = Object.fromEntries(COURSE_FIELDS[item.courses].map((f) => [f.f, '']));
         const id = `c${Date.now().toString(36)}`;
-        list.push({ id, it: { ...blank, t: 'Nuovo corso' }, en: { ...blank } });
+        // a new course starts with the same entries as the first one in its group, values empty
+        const specs = (list[0]?.specs || []).map((p) => ({ it: { k: p.it.k, v: '' }, en: { k: p.en?.k ?? '', v: '' } }));
+        list.push({ id, it: { ...blank, t: 'Nuovo corso' }, en: { ...blank }, specs });
         rerender();
         focusKey(`course.${id}.t`, { select: true });
       },
     }, icon('plus'), 'Aggiungi un corso'));
 }
 
-function photoCard(x, onReplace, altKey, actions) {
+// apply(p) takes a new photo or a new crop: { src, r, orig, crop }.
+function photoCard(x, apply, altKey, actions) {
   return h('div', { class: 'photo', 'data-key': altKey },
-    h('button', { type: 'button', class: 'photo-img', title: 'Sostituisci la foto', onclick: () => choosePhoto(onReplace) },
+    h('button', { type: 'button', class: 'photo-img', title: 'Sostituisci la foto', onclick: () => choosePhoto(apply) },
       h('img', { src: photoUrl(x.src), alt: '' }),
       h('span', { class: 'photo-replace' }, icon('image'), 'Sostituisci')),
-    actions,
+    h('div', { class: 'photo-tools' },
+      h('button', { type: 'button', class: 'crop-btn', onclick: () => cropPhoto(x, apply) }, icon('crop'), 'Ritaglia'),
+      actions),
     x.alt && h('div', { class: 'subfield' },
       h('div', { class: 'field-label small', text: 'Descrizione (per chi non vede la foto)' }),
       langPair(null, (l) => x.alt[l], (l, v) => { x.alt[l] = v; }, { single: true })));
@@ -566,7 +757,7 @@ function imageEditor(item) {
   const x = working.images[item.image];
   return h('div', { class: 'field' },
     h('div', { class: 'field-label', text: item.label }),
-    h('div', { class: 'photos single' }, photoCard(x, (p) => { x.src = p.src; rerender(); }, `img.${item.image}`)));
+    h('div', { class: 'photos single' }, photoCard(x, (p) => { Object.assign(x, p); rerender(); }, `img.${item.image}`)));
 }
 
 function postEditor(item) {
@@ -603,6 +794,9 @@ function itemEditor(item) {
   if (item.image) return imageEditor(item);
   if (item.post) return postEditor(item);
   if (item.faq) return faqEditor(item);
+  if (item.meta) return metaEditor(item);
+  if (item.collab) return collabEditor(item);
+  if (item.contacts) return contactsEditor(item);
   return null;
 }
 
@@ -634,6 +828,9 @@ function openGroup(id, { keepScroll = false } = {}) {
 function groupOf(key) {
   if (key.startsWith('course.') || key.startsWith('corsi.k.')) return key.startsWith('corsi.k.') ? 'etichette' : 'corsi';
   if (key.startsWith('faq.')) return 'faq';
+  if (key.startsWith('meta.')) return 'corsi';
+  if (key.startsWith('collab.')) return 'collaborazioni';
+  if (key.startsWith('contact.lines.') || key.startsWith('contact.buttons.')) return 'contatti';
   if (key === 'newsletterPost') return 'newsletter';
   if (key === 'img.about') return 'chi-sono';
   const gallery = key.match(/^img\.(.+)\.\d+$/);

@@ -1,6 +1,6 @@
 // What the reserved area lets Chiara edit, grouped as she sees the site.
 // key: a text in content.texts (Italian and English). long: several lines.
-// courses / gallery / image / faq / post: the editors for those lists.
+// courses / gallery / image / faq / post / meta / collab / contacts: the editors for those lists.
 // page: which page the preview shows while the group is open.
 
 export const GROUPS = [
@@ -18,13 +18,11 @@ export const GROUPS = [
     id: 'corsi', title: 'Corsi', page: 'corsi.html',
     items: [
       { key: 'corsi.intro', label: 'Introduzione della pagina Corsi', long: true },
-      { key: 'corsi.quando', label: 'Quando' },
-      { key: 'corsi.dove', label: 'Dove' },
-      { key: 'corsi.partecipanti', label: 'Partecipanti' },
+      { meta: true, label: 'Informazioni sotto l’introduzione', hint: 'Quando, Dove, Partecipanti… Puoi aggiungere, togliere e spostare le voci.' },
       { key: 'corsi.g1', label: 'Titolo del primo gruppo di corsi' },
-      { courses: 'percorsi', label: 'Corsi del primo gruppo', hint: 'Con durata e sessioni.' },
+      { courses: 'percorsi', label: 'Corsi del primo gruppo' },
       { key: 'corsi.g2', label: 'Titolo del secondo gruppo' },
-      { courses: 'altri', label: 'Corsi del secondo gruppo', hint: 'Solo titolo e descrizione.' },
+      { courses: 'altri', label: 'Corsi del secondo gruppo' },
       { key: 'corsi.n1', label: 'Nota sotto i corsi (1)' },
       { key: 'corsi.n2', label: 'Nota sotto i corsi (2)' },
       { key: 'corsi.teaser', label: 'Frase sui corsi in home', page: 'index.html#corsi' },
@@ -44,10 +42,7 @@ export const GROUPS = [
     id: 'collaborazioni', title: 'Collaborazioni', page: 'index.html#collaborazioni',
     items: [
       { key: 'collab.intro', label: 'Testo', long: true },
-      { key: 'collab.t1', label: 'Tipo di collaborazione 1' },
-      { key: 'collab.t2', label: 'Tipo di collaborazione 2' },
-      { key: 'collab.t3', label: 'Tipo di collaborazione 3' },
-      { key: 'collab.t4', label: 'Tipo di collaborazione 4' },
+      { collab: true, label: 'Tipi di collaborazione' },
       { gallery: 'collaborazioni', label: 'Foto' },
     ],
   },
@@ -81,6 +76,14 @@ export const GROUPS = [
     ],
   },
   {
+    id: 'contatti', title: 'Contatti', page: 'index.html#contatti',
+    items: [
+      { contacts: 'lines', label: 'Recapiti', hint: 'Per ogni voce: il testo che si vede e dove porta. Come link va bene un’email, un numero di telefono o un indirizzo web.' },
+      { contacts: 'buttons', label: 'Pulsanti' },
+      { key: 'footer.credits', label: 'Crediti in fondo alla pagina', hint: 'Per esempio: Alcune foto sono di [Marcella](https://www.instagram.com/…). Si vede in fondo alla home e alla pagina Chi sono; se lo lasci vuoto non compare.' },
+    ],
+  },
+  {
     id: 'etichette', title: 'Titoli e pulsanti', page: 'index.html#contatti',
     hint: 'I nomi delle sezioni in alto a sinistra e le scritte ricorrenti.',
     items: [
@@ -91,12 +94,7 @@ export const GROUPS = [
       { key: 'label.faq', label: 'Sezione Domande frequenti' },
       { key: 'label.contatti', label: 'Sezione Contatti' },
       { key: 'label.about', label: 'Pagina Chi sono' },
-      { key: 'corsi.k.durata', label: 'Etichetta “Durata”', page: 'corsi.html' },
-      { key: 'corsi.k.sessioni', label: 'Etichetta “Sessioni”', page: 'corsi.html' },
-      { key: 'corsi.k.quando', label: 'Etichetta “Quando”', page: 'corsi.html' },
-      { key: 'corsi.k.dove', label: 'Etichetta “Dove”', page: 'corsi.html' },
-      { key: 'corsi.k.partecipanti', label: 'Etichetta “Partecipanti”', page: 'corsi.html' },
-      { key: 'contact.write', label: 'Pulsante “Scrivici”' },
+      { key: 'contact.write', label: 'Pulsante “Scrivici” nella pagina Corsi', page: 'corsi.html' },
       { key: 'nav.home', label: 'Link “Home” in alto', page: 'corsi.html' },
       { key: 'nav.back', label: 'Pulsante “Torna alla home”', page: 'corsi.html' },
       { key: 'footer.place', label: 'Città in fondo alla pagina' },
@@ -110,8 +108,6 @@ export const COURSE_FIELDS = {
     { f: 't', label: 'Titolo' },
     { f: 'lead', label: 'Descrizione', long: true },
     { f: 'more', label: 'Seguito della descrizione', long: true },
-    { f: 'dur', label: 'Durata' },
-    { f: 'ses', label: 'Sessioni' },
   ],
   altri: [
     { f: 't', label: 'Titolo' },
