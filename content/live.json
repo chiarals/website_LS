@@ -425,12 +425,19 @@
   },
   "images": {
     "about": {
-      "src": "assets/foto/terrazza-sorriso.jpg",
+      "src": "assets/foto/uploads/2026-12-09-8e9a6299-5qtg-ritaglio-m2pd.jpg",
       "alt": {
         "it": "Chiara durante una degustazione in terrazza",
         "en": "Chiara during a tasting on the terrace"
       },
-      "r": 0.846
+      "r": 0.674,
+      "orig": "assets/foto/uploads/2026-12-09-8e9a6299-5qtg.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9892
+      }
     }
   },
   "newsletterPost": {
