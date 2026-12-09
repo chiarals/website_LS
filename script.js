@@ -218,7 +218,6 @@ function showBanner(hasDraft) {
 // ---------- Inside the reserved area ----------
 // The editor sends every change; a click on a text or photo tells the editor which field to open.
 function connectEditor() {
-  document.documentElement.classList.add('editing'); // shows the empty fields that can be filled in
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.data?.type !== 'content') return;
     content = e.data.content;

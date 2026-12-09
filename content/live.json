@@ -39,9 +39,6 @@
       "nl.latest": "Ultimo articolo · 17 settembre 2026",
       "nl.read": "Leggi su Substack",
       "contact.write": "SCRIVICI",
-      "footer.place": "Milano",
-      "footer.privacy": "Privacy e cookie",
-      "footer.credits": "",
       "collab.page": "Lavoriamo con chi ha qualcosa da raccontare sul vino: cantine, enoteche, ristoranti e aziende. Ogni collaborazione nasce da un’idea condivisa e da un pubblico curioso.",
       "collab.all": "VEDI TUTTE LE COLLABORAZIONI"
     },
@@ -84,9 +81,6 @@
       "nl.latest": "Latest post · 17 September 2026",
       "nl.read": "Read on Substack",
       "contact.write": "EMAIL US",
-      "footer.place": "Milan",
-      "footer.privacy": "Privacy and cookies",
-      "footer.credits": "",
       "collab.page": "We work with people who have something to say about wine: wineries, wine shops, restaurants and companies. Every partnership starts from a shared idea and a curious audience.",
       "collab.all": "SEE ALL PARTNERSHIPS"
     }
@@ -565,5 +559,22 @@
         "url": "https://substack.com/@chiaraasselta"
       }
     ]
-  }
+  },
+  "footer": [
+    {
+      "it": "Milano",
+      "en": "Milan",
+      "url": ""
+    },
+    {
+      "it": "Privacy e cookie",
+      "en": "Privacy and cookies",
+      "url": "privacy.html"
+    },
+    {
+      "it": "Crediti — foto: <a class=\"text-link\" href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener\">Marcella</a>",
+      "en": "Credits — photos: <a class=\"text-link\" href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener\">Marcella</a>",
+      "url": ""
+    }
+  ]
 }

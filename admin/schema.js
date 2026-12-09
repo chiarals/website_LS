@@ -1,6 +1,6 @@
 // What the reserved area lets Chiara edit, grouped as she sees the site.
 // key: a text in content.texts (Italian and English). long: several lines.
-// courses / gallery / image / faq / post / meta / collab / contacts: the editors for those lists.
+// courses / gallery / image / faq / post / meta / collab / contacts / footer: the editors for those lists.
 // page: which page the preview shows while the group is open.
 
 export const GROUPS = [
@@ -82,7 +82,7 @@ export const GROUPS = [
     items: [
       { contacts: 'lines', label: 'Recapiti', hint: 'Per ogni voce: il testo che si vede e dove porta. Come link va bene un’email, un numero di telefono o un indirizzo web.' },
       { contacts: 'buttons', label: 'Pulsanti' },
-      { key: 'footer.credits', label: 'Crediti in fondo alla pagina', hint: 'Per esempio: Alcune foto sono di [Marcella](https://www.instagram.com/…). Si vede in fondo alla home e alle pagine Chi sono e Collaborazioni; se lo lasci vuoto non compare.' },
+      { footer: true, label: 'In fondo alla pagina (anche crediti)', hint: 'Città, privacy, crediti… Si vede in fondo a tutte le pagine. Il link è facoltativo.' },
     ],
   },
   {
@@ -99,8 +99,6 @@ export const GROUPS = [
       { key: 'contact.write', label: 'Pulsante “Scrivici” nelle pagine Corsi e Collaborazioni', page: 'corsi.html' },
       { key: 'nav.home', label: 'Link “Home” in alto', page: 'corsi.html' },
       { key: 'nav.back', label: 'Pulsante “Torna alla home”', page: 'corsi.html' },
-      { key: 'footer.place', label: 'Città in fondo alla pagina' },
-      { key: 'footer.privacy', label: 'Link alla privacy' },
     ],
   },
 ];

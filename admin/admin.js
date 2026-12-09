@@ -653,23 +653,23 @@ function metaEditor(item) {
     pairsEditor(working.courseMeta, (i) => `meta.${i}`));
 }
 
-// Contacts: what the visitor reads and where the link takes them.
-function contactsEditor(item) {
-  const g = item.contacts;
-  const list = working.contacts[g];
+// Contacts and the lines at the bottom of the page: what the visitor reads and where the link takes them.
+function linksEditor(item) {
+  const list = item.footer ? working.footer : working.contacts[item.contacts];
+  const key = item.footer ? 'footer' : `contact.${item.contacts}`;
   return h('div', { class: 'field list' },
     h('div', { class: 'field-label', text: item.label }),
     item.hint && h('p', { class: 'field-hint', text: item.hint }),
-    list.map((x, i) => h('div', { class: 'pair', 'data-key': `contact.${g}.${i}` },
+    list.map((x, i) => h('div', { class: 'pair', 'data-key': `${key}.${i}` },
       h('div', { class: 'pair-head' },
         h('span', { class: 'item-num', text: String(i + 1).padStart(2, '0') }),
         listActions(list, i, 'questa voce', rerender)),
       h('div', { class: 'field-label small', text: 'Testo' }),
       langPair(null, (l) => x[l], (l, v) => { x[l] = v; }),
       h('label', { class: 'subfield' },
-        h('div', { class: 'field-label small', text: 'Link' }),
-        Object.assign(h('input', { type: 'text', inputmode: 'url', placeholder: 'es. https://www.instagram.com/lasputacchiera', oninput: (e) => { x.url = e.target.value.trim(); changed(); } }), { value: x.url || '' })))),
-    h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '', url: '' }); rerender(); focusKey(`contact.${g}.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
+        h('div', { class: 'field-label small', text: item.footer ? 'Link (facoltativo)' : 'Link' }),
+        Object.assign(h('input', { type: 'text', inputmode: 'url', placeholder: item.footer ? 'es. privacy.html' : 'es. https://www.instagram.com/lasputacchiera', oninput: (e) => { x.url = e.target.value.trim(); changed(); } }), { value: x.url || '' })))),
+    h('button', { type: 'button', class: 'add', onclick: () => { list.push({ it: '', en: '', url: '' }); rerender(); focusKey(`${key}.${list.length - 1}`); } }, icon('plus'), 'Aggiungi una voce'));
 }
 
 // Cards with title, description and free entries: courses and partnerships.
@@ -794,7 +794,7 @@ function itemEditor(item) {
   if (item.faq) return faqEditor(item);
   if (item.meta) return metaEditor(item);
   if (item.collab) return collabEditor(item);
-  if (item.contacts) return contactsEditor(item);
+  if (item.contacts || item.footer) return linksEditor(item);
   return null;
 }
 
@@ -828,7 +828,7 @@ function groupOf(key) {
   if (key.startsWith('faq.')) return 'faq';
   if (key.startsWith('meta.')) return 'corsi';
   if (key.startsWith('partner.')) return 'collaborazioni';
-  if (key.startsWith('contact.lines.') || key.startsWith('contact.buttons.')) return 'contatti';
+  if (/^(contact\.(lines|buttons)|footer)\.\d+$/.test(key)) return 'contatti';
   if (key === 'newsletterPost') return 'newsletter';
   if (key === 'img.about') return 'chi-sono';
   const gallery = key.match(/^img\.(.+)\.\d+$/);

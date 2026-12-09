@@ -607,13 +607,12 @@ html[lang="it"] [data-only="en"], html[lang="en"] [data-only="it"] { display: no
   padding-bottom: max(3rem, env(safe-area-inset-bottom));
 }
 .footer small { font-size: inherit; }
-.credits { font-size: 0.8rem; opacity: 0.6; margin: 0.75rem auto 0; max-width: 40rem; }
-.footer .credits { opacity: 1; }
-.credits:empty { display: none; }
-/* in the reserved area's preview: empty credits show where they would go, click to write them */
-.editing .credits:empty { display: block; cursor: pointer; }
-.editing .credits:empty::before { content: "+ Crediti delle foto (vuoto: clicca per scriverli)"; border: 1px dashed currentColor; padding: 0.3rem 0.6rem; }
-.credits a { color: inherit; }
+/* lines at the bottom of the page: city, privacy, credits… (edited in the reserved area) */
+.footer-line { display: block; width: fit-content; max-width: 40rem; margin: 0.5rem auto 0; font-size: 0.8rem; color: inherit; }
+.footer-lines { margin-top: 1rem; padding-bottom: env(safe-area-inset-bottom); }
+.footer-lines .footer-line { opacity: 0.6; }
+.footer-line a { color: inherit; }
+@media (hover: hover) { a.footer-line:hover { opacity: 1; } }
 .footer-logo {
   display: block;
   width: min(70vw, 420px);

@@ -25,6 +25,7 @@ const linkAttrs = (u) => `href="${esc(href(u))}"${/^https?:/.test(href(u)) ? ' t
 // versions too). Safe to run more than once.
 //   course specs, courseMeta: free lists of label/value pairs (Durata, Prezzo, ...)
 //   collab: the partnerships, cards like the courses; contacts: lines and buttons, each with its link
+//   footer: the lines at the bottom of every page (city, privacy, credits), link optional
 export function upgrade(c) {
   const T = c.texts;
   const label = (k) => ({ it: T.it[k] ?? '', en: T.en[k] ?? '' });
@@ -63,7 +64,11 @@ export function upgrade(c) {
   }
   drop('corsi.k.durata', 'corsi.k.sessioni', 'corsi.k.quando', 'corsi.k.dove', 'corsi.k.partecipanti',
     'corsi.quando', 'corsi.dove', 'corsi.partecipanti', 'collab.t1', 'collab.t2', 'collab.t3', 'collab.t4');
-  for (const l of ['it', 'en']) T[l]['footer.credits'] ??= '';
+  if (!c.footer) {
+    c.footer = [{ ...label('footer.place'), url: '' }, { ...label('footer.privacy'), url: 'privacy.html' }];
+    if (T.it['footer.credits']) c.footer.push({ ...label('footer.credits'), url: '' });
+  }
+  drop('footer.place', 'footer.privacy', 'footer.credits');
   c.images.about.r ??= 0.846;
   return c;
 }
@@ -95,6 +100,7 @@ export function flatTexts(c, lang) {
     x.specs.forEach((p, i) => { put(`partner.${x.id}.spec.${i}.k`, p.it.k, p.en?.k); put(`partner.${x.id}.spec.${i}.v`, p.it.v, p.en?.v); });
   }
   for (const [g, list] of Object.entries(c.contacts)) list.forEach((x, i) => put(`contact.${g}.${i}`, x.it, x.en));
+  c.footer.forEach((x, i) => put(`footer.${i}`, x.it, x.en));
   c.faq.forEach((x, i) => { put(`faq.${i}.q`, x.it.q, x.en?.q); put(`faq.${i}.a`, x.it.a, x.en?.a); });
   for (const [g, list] of Object.entries(c.galleries)) list.forEach((x, i) => put(`img.${g}.${i}`, x.alt?.it, x.alt?.en));
   put('img.about', c.images.about.alt?.it, c.images.about.alt?.en);
@@ -139,6 +145,9 @@ function blocks(c, t) {
       `<span><b data-i18n="meta.${i}.k">${tx(`meta.${i}.k`)}</b> <span data-i18n="meta.${i}.v">${tx(`meta.${i}.v`)}</span></span>`).join('\n        '),
     'contact-lines': c.contacts.lines.map((x, i) => `<a ${linkAttrs(x.url)} data-i18n="contact.lines.${i}">${tx(`contact.lines.${i}`)}</a>`).join('<br>\n        '),
     'contact-buttons': c.contacts.buttons.map((x, i) => `<a class="pill" ${linkAttrs(x.url)} data-i18n="contact.buttons.${i}">${tx(`contact.buttons.${i}`)}</a>`).join('\n        '),
+    footer: c.footer.map((x, i) => (x.url
+      ? `<a class="footer-line" ${linkAttrs(x.url)} data-i18n="footer.${i}">${tx(`footer.${i}`)}</a>`
+      : `<p class="footer-line" data-i18n="footer.${i}">${tx(`footer.${i}`)}</p>`)).join('\n        '),
     faq: c.faq.map((_, i) =>
       `<details><summary data-i18n="faq.${i}.q">${tx(`faq.${i}.q`)}</summary><p data-i18n="faq.${i}.a">${tx(`faq.${i}.a`)}</p></details>`).join('\n        '),
     'nl-post': `<a class="nl-post reveal" href="${esc(post.url)}" target="_blank" rel="noopener">
