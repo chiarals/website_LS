@@ -91,12 +91,12 @@
         "id": "c1",
         "it": {
           "t": "Corso base di introduzione al vino",
-          "lead": "Per chi non ne sa niente, ma vuole imparare concretamente a scegliere i vini, senza prendere delle sòle.",
+          "lead": "Per chi ha una passione e vuole approfondirla, per chi vuole imparare concretamente a scegliere i vini senza prendere delle sòle, anche partendo da zero.",
           "more": "Una spruzzata di teoria sui fondamentali e degustazione di 7 o 8 vini da vitigni internazionali (es: Chardonnay, Pinot Nero) o italiani (es: Trebbiano, Nebbiolo), a tua scelta."
         },
         "en": {
           "t": "Introduction to wine",
-          "lead": "For people who know nothing about wine but want to learn, in practice, how to choose a bottle without getting ripped off.",
+          "lead": "For those who have a passion and want to dig deeper, and for those who want to learn, hands-on, how to choose wines without getting ripped off, even starting from scratch.",
           "more": "A sprinkle of theory on the fundamentals and a tasting of 7 or 8 wines from international grapes (e.g. Chardonnay, Pinot Noir) or Italian ones (e.g. Trebbiano, Nebbiolo), your choice."
         },
         "specs": [
