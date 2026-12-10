@@ -119,6 +119,16 @@
               "k": "Sessions",
               "v": "3 of about 2.5h or 4 of 2h, to be agreed"
             }
+          },
+          {
+            "it": {
+              "k": "Prezzo",
+              "v": "Da 200 € a persona in gruppo da 4, 280 € se sei da solo/a. <br>I vini sono a parte: circa 200-250 € in totale, da dividere tra i partecipanti. Le bottiglie, a fine corso, restano a voi."
+            },
+            "en": {
+              "k": "Price",
+              "v": "From €200 per person in a group of 4, €280 if you come on your own.<br>Wines are extra: around €200-250 in total, split among participants. You keep the bottles at the end of the course."
+            }
           }
         ]
       },
@@ -154,6 +164,16 @@
               "k": "Sessions",
               "v": "3 of 2h"
             }
+          },
+          {
+            "it": {
+              "k": "Prezzo",
+              "v": "Da 135 € a persona in gruppo da 4, 190 € se sei da solo/a.<br>I vini sono a parte: circa 300-350 € in totale, da dividere tra i partecipanti. Le bottiglie, a fine corso, restano a voi."
+            },
+            "en": {
+              "k": "Price",
+              "v": "From €135 per person in a group of 4, €190 if you come on your own.<br>Wines are extra: around €300-350 in total, split among participants. You keep the bottles at the end of the course."
+            }
           }
         ]
       },
@@ -188,6 +208,16 @@
             "en": {
               "k": "Sessions",
               "v": "3 of 2h"
+            }
+          },
+          {
+            "it": {
+              "k": "Prezzo",
+              "v": "Da 160 € a persona in gruppo da 4, 200 € se sei da solo/a. Vini inclusi.<br>Qui le bottiglie aperte restano a me."
+            },
+            "en": {
+              "k": "Price",
+              "v": "From €160 per person in a group of 4, €200 if you come on your own. Wines included.<br>The opened bottles stay with me."
             }
           }
         ]
