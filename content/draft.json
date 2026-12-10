@@ -254,6 +254,16 @@
               "k": "Sessions",
               "v": "4 of 1.5h + 1 of 2h"
             }
+          },
+          {
+            "it": {
+              "k": "Prezzo",
+              "v": "400 € a persona, prezzo fisso.<br>Vini e spedizione inclusi: 7 campioncini da 100 ml, spediti ovunque in Italia. <br>Set da 6 calici da degustazione disponibile a parte, a 35 €, spedizione inclusa."
+            },
+            "en": {
+              "k": "Price",
+              "v": "€400 per person, fixed price.<br>Wines and shipping included: 7 samples of 100 ml each, shipped anywhere in Italy. <br>Set of 6 tasting glasses available separately for €35, shipping included."
+            }
           }
         ]
       }
