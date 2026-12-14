@@ -1,0 +1,4 @@
+# Saving or discarding a draft in the reserved area only changes content/draft.json,
+# which the preview reads straight from GitHub: skip the deploy (each one costs credits).
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)content/draft.json'"
