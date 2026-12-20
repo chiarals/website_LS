@@ -358,11 +358,18 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-tavolata-2.jpg",
-        "r": 0.97,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0989-1yxt-ritaglio-58p5.jpg",
+        "r": 1,
         "alt": {
           "it": "Tavolata in terrazza al tramonto",
           "en": "Long table on the terrace at sunset"
+        },
+        "orig": "assets/foto/uploads/2026-12-20-8e9a0989-1yxt.jpg",
+        "crop": {
+          "x": 0.1529,
+          "y": 0,
+          "w": 0.6665,
+          "h": 1
         }
       }
     ],
