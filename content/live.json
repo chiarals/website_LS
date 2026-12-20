@@ -358,26 +358,33 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-tavolata-2.jpg",
-        "r": 0.97,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0989-1yxt-ritaglio-58p5.jpg",
+        "r": 1,
         "alt": {
           "it": "Tavolata in terrazza al tramonto",
           "en": "Long table on the terrace at sunset"
+        },
+        "orig": "assets/foto/uploads/2026-12-20-8e9a0989-1yxt.jpg",
+        "crop": {
+          "x": 0.1529,
+          "y": 0,
+          "w": 0.6665,
+          "h": 1
         }
       }
     ],
     "corsi": [
       {
-        "src": "assets/foto/presentazione-1.jpg",
-        "r": 1.333,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0855-6a40.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Lezione sul vino in casa",
           "en": "Wine lesson at home"
         }
       },
       {
-        "src": "assets/foto/presentazione-2.jpg",
-        "r": 1.333,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0924-bh6k.jpg",
+        "r": 1.5,
         "alt": {
           "it": "Piccolo gruppo durante un corso",
           "en": "Small group during a course"
@@ -394,16 +401,16 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-calice.jpg",
-        "r": 0.627,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0923-v9l2.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Calice alzato controluce",
           "en": "Glass raised against the light"
         }
       },
       {
-        "src": "assets/foto/terrazza-sorriso.jpg",
-        "r": 0.846,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0956-aoog.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Sorriso durante la degustazione",
           "en": "Smiling during the tasting"
@@ -420,15 +427,15 @@
         }
       },
       {
-        "src": "assets/foto/bottiglia-sancerre.jpg",
-        "r": 0.75,
+        "src": "assets/foto/uploads/2026-12-20-8e9a1013-rv16.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Bottiglia presentata durante la degustazione",
           "en": "Bottle presented during the tasting"
         }
       },
       {
-        "src": "assets/foto/bottiglia-casa-mariol.jpg",
+        "src": "assets/foto/uploads/2026-12-20-photo-2026-04-27-09-55-57-3-9jqq.jpg",
         "r": 0.75,
         "alt": {
           "it": "Bottiglia presentata durante la degustazione",
@@ -438,7 +445,7 @@
     ],
     "collaborazioni": [
       {
-        "src": "assets/foto/terrazza-dal-basso.jpg",
+        "src": "assets/foto/uploads/2026-12-20-photo-2026-04-27-09-55-58-1n49.jpg",
         "r": 0.75,
         "alt": {
           "it": "La terrazza vista dal basso",
@@ -446,8 +453,8 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-dal-basso-2.jpg",
-        "r": 0.75,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0820-w1mc.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Ospiti in terrazza",
           "en": "Guests on the terrace"
@@ -619,9 +626,9 @@
       "url": "privacy.html"
     },
     {
-      "it": "Crediti — foto: <a class=\"text-link\" href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener\">Marcella</a>",
-      "en": "Credits — photos: <a class=\"text-link\" href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener\">Marcella</a>",
-      "url": ""
+      "it": "Crediti — Alcune fotografie (indovinate quali?) sono di Marcella_Foccardi_photo",
+      "en": "Credits — Some photos (guess which) are by Marcella_Foccardi_photo",
+      "url": "https://www.instagram.com/marcella_foccardi_photo/"
     }
   ]
 }
