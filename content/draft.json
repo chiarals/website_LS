@@ -375,16 +375,16 @@
     ],
     "corsi": [
       {
-        "src": "assets/foto/presentazione-1.jpg",
-        "r": 1.333,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0855-6a40.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Lezione sul vino in casa",
           "en": "Wine lesson at home"
         }
       },
       {
-        "src": "assets/foto/presentazione-2.jpg",
-        "r": 1.333,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0924-bh6k.jpg",
+        "r": 1.5,
         "alt": {
           "it": "Piccolo gruppo durante un corso",
           "en": "Small group during a course"
@@ -401,16 +401,16 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-calice.jpg",
-        "r": 0.627,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0923-v9l2.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Calice alzato controluce",
           "en": "Glass raised against the light"
         }
       },
       {
-        "src": "assets/foto/terrazza-sorriso.jpg",
-        "r": 0.846,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0956-aoog.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Sorriso durante la degustazione",
           "en": "Smiling during the tasting"
