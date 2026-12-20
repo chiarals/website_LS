@@ -445,7 +445,7 @@
     ],
     "collaborazioni": [
       {
-        "src": "assets/foto/terrazza-dal-basso.jpg",
+        "src": "assets/foto/uploads/2026-12-20-photo-2026-04-27-09-55-58-1n49.jpg",
         "r": 0.75,
         "alt": {
           "it": "La terrazza vista dal basso",
@@ -453,8 +453,8 @@
         }
       },
       {
-        "src": "assets/foto/terrazza-dal-basso-2.jpg",
-        "r": 0.75,
+        "src": "assets/foto/uploads/2026-12-20-8e9a0820-w1mc.jpg",
+        "r": 0.667,
         "alt": {
           "it": "Ospiti in terrazza",
           "en": "Guests on the terrace"
